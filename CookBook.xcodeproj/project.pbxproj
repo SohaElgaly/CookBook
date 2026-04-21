@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1080B9A62F810BF2003D4F8A /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 1080B9A52F810BF2003D4F8A /* FirebaseAuth */; };
+		1080B9A82F810BF2003D4F8A /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 1080B9A72F810BF2003D4F8A /* FirebaseFirestore */; };
+		1080B9AA2F810BF2003D4F8A /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 1080B9A92F810BF2003D4F8A /* FirebaseStorage */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		10C84A842F54E417006BC695 /* CookBook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CookBook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,6 +29,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1080B9A62F810BF2003D4F8A /* FirebaseAuth in Frameworks */,
+				1080B9A82F810BF2003D4F8A /* FirebaseFirestore in Frameworks */,
+				1080B9AA2F810BF2003D4F8A /* FirebaseStorage in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,6 +74,9 @@
 			);
 			name = CookBook;
 			packageProductDependencies = (
+				1080B9A52F810BF2003D4F8A /* FirebaseAuth */,
+				1080B9A72F810BF2003D4F8A /* FirebaseFirestore */,
+				1080B9A92F810BF2003D4F8A /* FirebaseStorage */,
 			);
 			productName = CookBook;
 			productReference = 10C84A842F54E417006BC695 /* CookBook.app */;
@@ -94,6 +106,9 @@
 			);
 			mainGroup = 10C84A7B2F54E417006BC695;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1080B9A42F810BF2003D4F8A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 10C84A852F54E417006BC695 /* Products */;
 			projectDirPath = "";
@@ -332,6 +347,35 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1080B9A42F810BF2003D4F8A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1080B9A52F810BF2003D4F8A /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1080B9A42F810BF2003D4F8A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		1080B9A72F810BF2003D4F8A /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1080B9A42F810BF2003D4F8A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		1080B9A92F810BF2003D4F8A /* FirebaseStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1080B9A42F810BF2003D4F8A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseStorage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 10C84A7C2F54E417006BC695 /* Project object */;
 }
