@@ -44,7 +44,6 @@ struct AddReceipe: View {
                     .textFieldStyle(CapsuleTextFieldStyle())
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.never)
-                    .padding(.top)
                 Text("Preparation Time")
                     .font(.system(size: 15,weight: .semibold))
                     .padding(.top)
@@ -94,7 +93,7 @@ struct AddReceipe: View {
                         Text("Upload from Library")
                     }
                 Button {
-                        
+                    vm.showCamera = true
                     } label: {
                         Text("Upload from Camera")
                     }
@@ -103,9 +102,11 @@ struct AddReceipe: View {
                 } label: {
                     Text("Cancel")
                 }
-
-
+            }.fullScreenCover(isPresented: $vm.showCamera) {
+                CameraPicker { image in
+                    vm.displayedReceipeImage = Image(uiImage: image)
                 }
+            }
         }
     }
 }
