@@ -66,7 +66,9 @@ struct AddReceipe: View {
                     .scrollContentBackground(.hidden)
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 Button {
-                    
+                    Task {
+                      await vm.upload()
+                    }
                 } label: {
                     Text("Add Receipe")
                         .frame(maxWidth: .infinity)
@@ -80,6 +82,7 @@ struct AddReceipe: View {
                 .onChange(of: imageLoaderVM.imageToUpload, { _, newValue in
                     if let newValue = newValue {
                         vm.displayedReceipeImage =  Image(uiImage: newValue)
+                         vm.receipeImage = newValue
                     }
                 })
                 .confirmationDialog(
@@ -105,7 +108,11 @@ struct AddReceipe: View {
             }.fullScreenCover(isPresented: $vm.showCamera) {
                 CameraPicker { image in
                     vm.displayedReceipeImage = Image(uiImage: image)
+                    vm.receipeImage = image
                 }
+            }
+            if vm.isUploading {
+                ProgressComponentView(value: $vm.uploadProgress)
             }
         }
     }
