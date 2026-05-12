@@ -67,7 +67,7 @@ struct AddReceipe: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 Button {
                     Task {
-                      await vm.upload()
+                      await vm.addRceipe()
                     }
                 } label: {
                     Text("Add Receipe")
@@ -113,6 +113,9 @@ struct AddReceipe: View {
             }
             if vm.isUploading {
                 ProgressComponentView(value: $vm.uploadProgress)
+            }
+            if vm.isLoading {
+                LoadingComponentView()
             }
         }
     }
