@@ -10,6 +10,7 @@ import PhotosUI
 struct AddReceipe: View {
     @State var vm = AddReceipeViewModel()
     @StateObject var imageLoaderVM = ImageLoaderViewModel()
+    @Environment(\.dismiss) var dismiss
     var body: some View {
         ZStack {
             Color.backgroundc
@@ -67,7 +68,13 @@ struct AddReceipe: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                 Button {
                     Task {
-                      await vm.addRceipe()
+                        if let imageURL = await vm.upload() {
+                            vm.addRceipe(imageURL: imageURL) { success in
+                                if success {
+                                    dismiss()
+                                }
+                            }
+                        }
                     }
                 } label: {
                     Text("Add Receipe")
@@ -118,6 +125,17 @@ struct AddReceipe: View {
                 LoadingComponentView()
             }
         }
+        .alert(vm.alertTitle, isPresented: $vm.showAlert) {
+            Button {
+                
+            } label: {
+                Text("OK")
+            }
+
+        } message: {
+            Text(vm.alertMessage)
+        }
+
     }
 }
 

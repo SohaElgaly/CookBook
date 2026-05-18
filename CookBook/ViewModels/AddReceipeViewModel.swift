@@ -30,20 +30,25 @@ class AddReceipeViewModel {
     
     
     
-    func addRceipe() async {
+    func addRceipe(imageURL: URL, handler: @escaping (_ success: Bool) -> Void) {
         guard let userId = Auth.auth().currentUser?.uid else {
+            createAlert(title: "Not Signed In.", message: "Please sign in to create receipes")
+             handler(false)
             return
         }
         guard receipeName.count >= 2 else {
+            createAlert(title: "Invalid Receipe Name", message: "Receipe name must be 2 or more characters long.")
+          handler(false)
             return
         }
-        guard let imageURL = await upload() else {
-            return
-        }
-        guard instructions.count >= 5 else {
+        guard instructions.count >= 20 else {
+            createAlert(title: "Invalid Instructions.", message: "Instructions must be 20 or more characters long.")
+           handler(false)
             return
         }
         guard preparationTime != 0 else {
+            createAlert(title: "Invalid Preparation Time.", message: "Preparation time must be greater than 0 minutes.")
+            handler(false)
             return
         }
         isLoading = true
@@ -51,21 +56,37 @@ class AddReceipeViewModel {
         let receipe = Receipe(id: ref, name: receipeName, image: imageURL.absoluteString, instructions: instructions, time: preparationTime, userId: userId)
         do {
             try  Firestore.firestore().collection("receipes").document(ref).setData(from: receipe) { error in
+                self.isLoading = false
                 if let error = error  {
                     print(error.localizedDescription)
+                    self.createAlert(title: "Could Not Save Receipe.", message: "We could not save your receipe right now, please try later.")
+                    handler(false)
+                    return
                 }
-                self.isLoading = false
+                handler(true)
             }
+           
         } catch {
+            createAlert(title: "Could Not Save Receipe.", message: "We could not save your receipe right now, please try later.")
             isLoading = false
+            handler(false)
+            
+            
         }
     }
-    
+    private func createAlert(title: String, message:String) {
+        alertTitle = title
+        alertMessage = message
+        showAlert = true
+    }
     func upload() async -> URL? {
         guard let userId = Auth.auth().currentUser?.uid else {return nil}
         guard let receipeImage = receipeImage,
         let imageData = receipeImage.jpegData(compressionQuality: 0.75)
-        else {return nil}
+        else {
+            createAlert(title: "Image Upload Failed.", message: "Your receipe image could not be uploaded.")
+            return nil
+        }
         
         let imageId = UUID().uuidString.lowercased().replacingOccurrences(of: "-", with: "_")
         let imageName = "\(imageId).jpg"
@@ -87,6 +108,7 @@ class AddReceipeViewModel {
             let downloadURL = try  await storageRef.downloadURL()
             return downloadURL
     } catch {
+        createAlert(title: "Image Upload Failed.", message: "Your receipe image could not be uploaded.")
         isUploading = false
         return nil
     }

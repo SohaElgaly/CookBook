@@ -13,21 +13,34 @@ struct HomeView: View {
     
     fileprivate func ReceipeRow(receipe: Receipe) -> some View {
         VStack(alignment: .leading) {
-            Image(receipe.image)
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .frame(width: itemWidth,height: itemHeight)
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-                .clipped()
+            AsyncImage(url: URL(string: receipe.image)) { image in
+                image
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(width: itemWidth,height: itemHeight)
+                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                    .clipped()
+            } placeholder: {
+                VStack {
+                    ProgressView()
+                        .frame(width: itemWidth,height: itemHeight)
+                }
+            }
+
+           
             Text(receipe.name)
                 .lineLimit(1)
                 .font(.system(size: 15,weight: .semibold))
                 .foregroundStyle(Color.black)
         }
     }
-    
-    let padding : CGFloat = 5
-    let spacing : CGFloat = 5
+    let columns = [
+        GridItem(.flexible(),spacing: 10),
+        GridItem(.flexible(),spacing: 10),
+        GridItem(.flexible(),spacing: 10)
+    ]
+    let padding : CGFloat = 10
+    let spacing : CGFloat = 10
     var itemWidth: CGFloat {
         let screenWidth = UIScreen.main.bounds.width
         return (screenWidth - (spacing * 2) - (padding * 2)) / 3
@@ -42,16 +55,22 @@ struct HomeView: View {
                 Color.backgroundc
                     .ignoresSafeArea()
                 VStack {
-                    HStack(spacing: spacing) {
-                        ForEach(0...2, id:\.self) { receipe in
-                            NavigationLink {
-                                ReceipeDetail(receipe: Receipe.mockReceipes[receipe])
-                            } label: {
-                                ReceipeRow(receipe: Receipe.mockReceipes[receipe])
-                            }
-                        }
-                    }
-                    .padding(.horizontal, padding)
+                   ScrollView {
+                    LazyVGrid(columns: columns) {
+                        ForEach(vm.receipes){ receipe in
+                            ReceipeRow(receipe: receipe)
+                        }}
+                    //                    HStack(spacing: spacing) {
+                    //                        ForEach(0...2, id:\.self) { receipe in
+                    //                            NavigationLink {
+                    //                                ReceipeDetail(receipe: Receipe.mockReceipes[receipe])
+                    //                            } label: {
+                    //                                ReceipeRow(receipe: Receipe.mockReceipes[receipe])
+                    //                            }
+                    //                        }
+                    //                    }
+                    .padding(padding)
+                }
                     Spacer()
                     Button {
                         vm.showAddReceipeView = true
@@ -85,7 +104,11 @@ struct HomeView: View {
                 }
             }
 
-        }.sheet(isPresented: $vm.showAddReceipeView) {
+        }
+        .task {
+            await vm.fetchReceipes()
+        }
+        .sheet(isPresented: $vm.showAddReceipeView) {
             AddReceipe()
         }
     }
